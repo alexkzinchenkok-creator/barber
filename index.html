@@ -6,70 +6,94 @@
 <title>Барбершоп «Бритва»</title>
 <script async src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#15324a;--card:#f3f6f7;--ink:#12212e;--red:#c8323c;--mute:#a9c0d1}
-*{box-sizing:border-box;margin:0}
-body{font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:#fff;max-width:460px;margin:auto;padding:0 16px 32px}
-.pole{height:14px;margin:0 -16px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,#2d6aa3 28px 42px,#fff 42px 56px)}
-h1{font:700 44px/1 Georgia,serif;margin:28px 0 6px}
-p{color:var(--mute)}
+:root{--bg:#10283d;--card:#f4f1ea;--ink:#12212e;--red:#d63a44}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.4 system-ui,sans-serif;background:radial-gradient(circle at 80% 0,#2b5b80,var(--bg) 420px) var(--bg);color:#fff;max-width:460px;margin:auto;padding:0 16px 120px;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 0 4px}
+h1{font:700 52px/1 Georgia,serif}
+p{color:#b5cbdc}
+.pole{width:30px;height:104px;border-radius:15px;border:4px solid #d9c48f;background:repeating-linear-gradient(135deg,var(--red) 0 10px,#fff 10px 20px,#3579b8 20px 30px,#fff 30px 40px);background-size:100% 56.57px;animation:spin 1.4s linear infinite;flex:none}
+@keyframes spin{to{background-position:0 56.57px}}
 h2{font:700 20px Georgia,serif;margin:28px 0 10px}
-.list{display:grid;gap:8px}
+.list{display:grid;gap:10px}
 .row{grid-template-columns:repeat(3,1fr)}
-button,input{font:inherit;width:100%;border:2px solid transparent;border-radius:6px;padding:12px;background:var(--card);color:var(--ink)}
-button{cursor:pointer}
+#days{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+#days button{flex:0 0 62px;text-align:center}
+#days b{display:block;font-size:22px}
+button,input{font:inherit;width:100%;border:0;border-radius:14px;padding:13px;background:var(--card);color:var(--ink)}
+button{cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.6,1),background .25s,color .25s,box-shadow .25s}
+button:active{transform:scale(.95)}
+button.on{background:var(--red);color:#fff;transform:translateY(-3px);box-shadow:0 8px 20px #d63a4466}
 .srv{display:flex;justify-content:space-between;text-align:left}
-button.on{border-color:var(--red);background:var(--red);color:#fff}
-#go{background:var(--red);color:#fff;font-weight:700;margin-top:28px}
-#msg{margin-top:10px;color:#fff}
-.my{display:flex;justify-content:space-between;gap:10px;background:#fff1;padding:12px;border-radius:6px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#10283df2}
+#go{display:block;max-width:428px;margin:auto;background:var(--red);color:#fff;font-weight:700}
+#msg{margin-top:20px;color:#fff}
+.my{display:flex;justify-content:space-between;gap:10px;background:#fff1;padding:12px;border-radius:14px;animation:in .4s both}
 .my button{width:auto;padding:4px 10px}
+section{animation:in .6s both}
+section:nth-of-type(2){animation-delay:.1s}section:nth-of-type(3){animation-delay:.2s}section:nth-of-type(4){animation-delay:.3s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 :focus-visible{outline:3px solid #ffd166}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="pole"></div>
-<h1>Бритва</h1>
-<p>Мужские стрижки и борода. Ежедневно с 10 до 20.</p>
-<h2>Услуга</h2><div class="list" id="s"></div>
-<h2>Мастер</h2><div class="list row" id="m"></div>
-<h2>Дата</h2><input type="date" id="d" aria-label="Дата">
-<h2>Время</h2><div class="list row" id="t"></div>
+<header><div><h1>Бритва</h1><p>Мужские стрижки и борода.<br>Ежедневно с 10 до 20.</p></div><div class="pole"></div></header>
+<section><h2>Услуга</h2><div class="list" id="s"></div></section>
+<section><h2>Мастер</h2><div class="list row" id="m"></div></section>
+<section><h2>Дата</h2><div id="days"></div><input type="hidden" id="d"></section>
+<section><h2>Время</h2><div class="list row" id="t"></div></section>
 <h2>Ваше имя</h2><input id="n" autocomplete="name" aria-label="Ваше имя">
-<button id="go">Записаться</button>
-<p id="msg" role="status">Это демо: записи видны только на этом телефоне.</p>
-<h2>Мои записи</h2><div class="list" id="my"></div>
+<p id="msg" role="status">После нажатия откроется чат. Отправьте там готовое сообщение.</p>
+<h2>Мои заявки</h2><div class="list" id="my"></div>
+<div class="bar"><button id="go">Записаться</button></div>
 <script>
 // Меняйте услуги, цены и мастеров здесь
 const data={s:[['Мужская стрижка','1500 ₽'],['Стрижка машинкой','900 ₽'],['Оформление бороды','1000 ₽'],['Стрижка и борода','2200 ₽']],
 m:[['Артём'],['Илья'],['Руслан']],t:[['10:00'],['11:30'],['13:00'],['15:00'],['17:00'],['18:30']]};
+const MASTER='dertrq'; // username мастера без @
 const $=id=>document.getElementById(id),pick={};
 let my=[];try{my=JSON.parse(localStorage.getItem('br'))||[]}catch(e){}
 for(const k in data)data[k].forEach(([a,b])=>{
   const e=document.createElement('button');
   e.innerHTML=b?`<span>${a}</span><b>${b}</b>`:a;
   if(b)e.className='srv';
-  e.onclick=()=>{pick[k]=a;[...$(k).children].forEach(x=>x.classList.toggle('on',x===e))};
+  e.onclick=()=>{pick[k]=a;[...$(k).children].forEach(x=>x.classList.toggle('on',x===e));if(b)$('go').textContent='Записаться за '+b;buzz()};
   $(k).append(e);
 });
 const now=new Date();
-$('d').min=$('d').value=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function buzz(){const w=window.Telegram&&Telegram.WebApp;if(w&&w.initData&&w.HapticFeedback)w.HapticFeedback.selectionChanged()}
+for(let i=0;i<14;i++){
+  const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),e=document.createElement('button');
+  const v=new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  e.innerHTML=`${x.toLocaleDateString('ru',{weekday:'short'})}<b>${x.getDate()}</b>`;
+  e.setAttribute('aria-label',x.toLocaleDateString('ru',{day:'numeric',month:'long'}));
+  e.onclick=()=>{$('d').value=v;[...$('days').children].forEach(y=>y.classList.toggle('on',y===e));buzz()};
+  $('days').append(e);if(!i){e.classList.add('on');$('d').value=v}
+}
+function warn(text){const m=$('msg');m.textContent=text;m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');m.scrollIntoView({behavior:'smooth',block:'center'})}
 function show(){
   try{localStorage.setItem('br',JSON.stringify(my))}catch(e){}
-  $('my').innerHTML=my.length?'':'<p>Записей пока нет. Выберите услугу и время.</p>';
+  $('my').innerHTML=my.length?'':'<p>Заявок пока нет. Выберите услугу и время.</p>';
   my.forEach((r,i)=>{
     const row=document.createElement('div');row.className='my';
     const text=document.createElement('span');text.textContent=r;
-    const del=document.createElement('button');del.textContent='Отменить';
+    const del=document.createElement('button');del.textContent='Убрать';
     del.onclick=()=>{my.splice(i,1);show()};
     row.append(text,del);$('my').append(row);
   });
 }
 $('go').onclick=()=>{
   const name=$('n').value.trim(),date=$('d').value;
-  if(!pick.s||!pick.m||!pick.t||!date||!name){$('msg').textContent='Выберите услугу, мастера, дату и время и впишите имя.';return}
-  if(new Date(date+'T'+pick.t)<new Date()){$('msg').textContent='Это время уже прошло. Выберите другое.';return}
+  if(!pick.s||!pick.m||!pick.t||!date||!name){warn('Выберите услугу, мастера, дату и время и впишите имя.');return}
+  if(new Date(date+'T'+pick.t)<new Date()){warn('Это время уже прошло. Выберите другое.');return}
   my.push(`${date.split('-').reverse().join('.')} в ${pick.t}: ${pick.s}, мастер ${pick.m}, ${name}`);
-  show();$('msg').textContent='Вы записаны (демо). Запись появилась ниже.';
+  show();$('msg').textContent='Отправьте сообщение в открывшемся чате. Мастер подтвердит время.';
+  const url='https://t.me/'+MASTER+'?text='+encodeURIComponent('Здравствуйте! Хочу записаться: '+my[my.length-1]);
+  const w=window.Telegram&&Telegram.WebApp;
+  if(w&&w.initData)w.openTelegramLink(url);else location.href=url;
 };
 show();
 window.addEventListener('load',()=>{const w=window.Telegram&&Telegram.WebApp;if(w){w.ready();w.expand()}});
