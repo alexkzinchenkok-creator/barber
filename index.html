@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Барбершоп «Бритва»</title>
+<script async src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#15324a;--card:#f3f6f7;--ink:#12212e;--red:#c8323c;--mute:#a9c0d1}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:#fff;max-width:460px;margin:auto;padding:0 16px 32px}
+.pole{height:14px;margin:0 -16px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,#2d6aa3 28px 42px,#fff 42px 56px)}
+h1{font:700 44px/1 Georgia,serif;margin:28px 0 6px}
+p{color:var(--mute)}
+h2{font:700 20px Georgia,serif;margin:28px 0 10px}
+.list{display:grid;gap:8px}
+.row{grid-template-columns:repeat(3,1fr)}
+button,input{font:inherit;width:100%;border:2px solid transparent;border-radius:6px;padding:12px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}
+.srv{display:flex;justify-content:space-between;text-align:left}
+button.on{border-color:var(--red);background:var(--red);color:#fff}
+#go{background:var(--red);color:#fff;font-weight:700;margin-top:28px}
+#msg{margin-top:10px;color:#fff}
+.my{display:flex;justify-content:space-between;gap:10px;background:#fff1;padding:12px;border-radius:6px}
+.my button{width:auto;padding:4px 10px}
+:focus-visible{outline:3px solid #ffd166}
+</style>
+</head>
+<body>
+<div class="pole"></div>
+<h1>Бритва</h1>
+<p>Мужские стрижки и борода. Ежедневно с 10 до 20.</p>
+<h2>Услуга</h2><div class="list" id="s"></div>
+<h2>Мастер</h2><div class="list row" id="m"></div>
+<h2>Дата</h2><input type="date" id="d" aria-label="Дата">
+<h2>Время</h2><div class="list row" id="t"></div>
+<h2>Ваше имя</h2><input id="n" autocomplete="name" aria-label="Ваше имя">
+<button id="go">Записаться</button>
+<p id="msg" role="status">Это демо: записи видны только на этом телефоне.</p>
+<h2>Мои записи</h2><div class="list" id="my"></div>
+<script>
+// Меняйте услуги, цены и мастеров здесь
+const data={s:[['Мужская стрижка','1500 ₽'],['Стрижка машинкой','900 ₽'],['Оформление бороды','1000 ₽'],['Стрижка и борода','2200 ₽']],
+m:[['Артём'],['Илья'],['Руслан']],t:[['10:00'],['11:30'],['13:00'],['15:00'],['17:00'],['18:30']]};
+const $=id=>document.getElementById(id),pick={};
+let my=[];try{my=JSON.parse(localStorage.getItem('br'))||[]}catch(e){}
+for(const k in data)data[k].forEach(([a,b])=>{
+  const e=document.createElement('button');
+  e.innerHTML=b?`<span>${a}</span><b>${b}</b>`:a;
+  if(b)e.className='srv';
+  e.onclick=()=>{pick[k]=a;[...$(k).children].forEach(x=>x.classList.toggle('on',x===e))};
+  $(k).append(e);
+});
+const now=new Date();
+$('d').min=$('d').value=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function show(){
+  try{localStorage.setItem('br',JSON.stringify(my))}catch(e){}
+  $('my').innerHTML=my.length?'':'<p>Записей пока нет. Выберите услугу и время.</p>';
+  my.forEach((r,i)=>{
+    const row=document.createElement('div');row.className='my';
+    const text=document.createElement('span');text.textContent=r;
+    const del=document.createElement('button');del.textContent='Отменить';
+    del.onclick=()=>{my.splice(i,1);show()};
+    row.append(text,del);$('my').append(row);
+  });
+}
+$('go').onclick=()=>{
+  const name=$('n').value.trim(),date=$('d').value;
+  if(!pick.s||!pick.m||!pick.t||!date||!name){$('msg').textContent='Выберите услугу, мастера, дату и время и впишите имя.';return}
+  if(new Date(date+'T'+pick.t)<new Date()){$('msg').textContent='Это время уже прошло. Выберите другое.';return}
+  my.push(`${date.split('-').reverse().join('.')} в ${pick.t}: ${pick.s}, мастер ${pick.m}, ${name}`);
+  show();$('msg').textContent='Вы записаны (демо). Запись появилась ниже.';
+};
+show();
+window.addEventListener('load',()=>{const w=window.Telegram&&Telegram.WebApp;if(w){w.ready();w.expand()}});
+</script>
+</body>
+</html>
