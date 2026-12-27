@@ -6,41 +6,50 @@
 <title>Барбершоп «Бритва»</title>
 <script async src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#10283d;--card:#f4f1ea;--ink:#12212e;--red:#d63a44}
+:root{--bg:#161311;--card:#27211d;--ink:#fbf5ee;--hot:#ff6a2b;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{font:16px/1.4 system-ui,sans-serif;background:radial-gradient(circle at 80% 0,#2b5b80,var(--bg) 420px) var(--bg);color:#fff;max-width:460px;margin:auto;padding:0 16px 120px;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:28px 0 4px}
-h1{font:700 52px/1 Georgia,serif}
-p{color:#b5cbdc}
-.pole{width:30px;height:104px;border-radius:15px;border:4px solid #d9c48f;background:repeating-linear-gradient(135deg,var(--red) 0 10px,#fff 10px 20px,#3579b8 20px 30px,#fff 30px 40px);background-size:100% 56.57px;animation:spin 1.4s linear infinite;flex:none}
-@keyframes spin{to{background-position:0 56.57px}}
-h2{font:700 20px Georgia,serif;margin:28px 0 10px}
-.list{display:grid;gap:10px}
-.row{grid-template-columns:repeat(3,1fr)}
-#days{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
-#days button{flex:0 0 62px;text-align:center}
-#days b{display:block;font-size:22px}
-button,input{font:inherit;width:100%;border:0;border-radius:14px;padding:13px;background:var(--card);color:var(--ink)}
-button{cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.6,1),background .25s,color .25s,box-shadow .25s}
-button:active{transform:scale(.95)}
-button.on{background:var(--red);color:#fff;transform:translateY(-3px);box-shadow:0 8px 20px #d63a4466}
+body{font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:460px;margin:auto;padding:0 16px 120px;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;width:340px;height:340px;border-radius:50%;background:radial-gradient(#ff6a2b66,transparent 70%);top:-90px;right:-120px;animation:float 9s ease-in-out infinite alternate}
+body:after{top:auto;right:auto;bottom:-90px;left:-140px;background:radial-gradient(#ffb23e40,transparent 70%);animation-duration:12s}
+@keyframes float{to{transform:translate(-70px,120px) scale(1.35)}}
+header{padding:40px 0 16px}
+h1{font-size:64px;line-height:1;letter-spacing:-.04em;display:flex}
+h1 span{animation:drop .7s var(--ease) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-12deg)}}
+p{color:#bdb0a4}
+.tape{margin:0 -30px;background:var(--hot);color:#161311;font-weight:800;white-space:nowrap;overflow:hidden;transform:rotate(-3deg);padding:9px 0}
+.tape div{display:inline-block;animation:run 14s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+h2{font-size:21px;margin:34px 0 12px}
+.list{display:grid;gap:10px}.row{grid-template-columns:repeat(3,1fr)}
+#days{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+#days button{flex:0 0 62px;text-align:center}#days b{display:block;font-size:22px}
+button,input{font:inherit;width:100%;border:1px solid #ffffff14;border-radius:16px;padding:15px;background:var(--card);color:var(--ink)}
+input:focus{border-color:var(--hot)}
+button{position:relative;overflow:hidden;cursor:pointer;transition:transform .25s var(--ease),background-color .25s,color .25s}
+button:active{transform:scale(.96)}
+button.on{background:var(--hot);color:#161311;font-weight:700;animation:pop .4s var(--ease)}
+@keyframes pop{50%{transform:scale(1.05)}}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff7;pointer-events:none;animation:ripple .6s var(--ease) forwards}
+@keyframes ripple{to{transform:scale(22);opacity:0}}
 .srv{display:flex;justify-content:space-between;text-align:left}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#10283df2}
-#go{display:block;max-width:428px;margin:auto;background:var(--red);color:#fff;font-weight:700}
-#msg{margin-top:20px;color:#fff}
-.my{display:flex;justify-content:space-between;gap:10px;background:#fff1;padding:12px;border-radius:14px;animation:in .4s both}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%)}
+#go{display:block;max-width:428px;margin:auto;background:var(--hot);color:#161311;font-weight:800;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 26px #ff6a2baa}}
+#msg{margin-top:20px;color:var(--ink)}
+.my{display:flex;justify-content:space-between;gap:10px;background:var(--card);padding:12px;border-radius:16px;animation:drop .4s var(--ease)}
 .my button{width:auto;padding:4px 10px}
-section{animation:in .6s both}
-section:nth-of-type(2){animation-delay:.1s}section:nth-of-type(3){animation-delay:.2s}section:nth-of-type(4){animation-delay:.3s}
-@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.hide{opacity:0;transform:translateY(34px)}
+.rise{transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 :focus-visible{outline:3px solid #ffd166}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div><h1>Бритва</h1><p>Мужские стрижки и борода.<br>Ежедневно с 10 до 20.</p></div><div class="pole"></div></header>
+<header><h1 aria-label="Бритва"><span style="--i:0">Б</span><span style="--i:1">р</span><span style="--i:2">и</span><span style="--i:3">т</span><span style="--i:4">в</span><span style="--i:5">а</span></h1><p>Мужские стрижки и борода. Ежедневно с 10 до 20.</p></header>
+<div class="tape" aria-hidden="true"><div>Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · </div></div>
 <section><h2>Услуга</h2><div class="list" id="s"></div></section>
 <section><h2>Мастер</h2><div class="list row" id="m"></div></section>
 <section><h2>Дата</h2><div id="days"></div><input type="hidden" id="d"></section>
@@ -96,6 +105,13 @@ $('go').onclick=()=>{
   if(w&&w.initData)w.openTelegramLink(url);else location.href=url;
 };
 show();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  addEventListener('pointerdown',e=>{const t=e.target.closest('button');if(!t)return;const r=t.getBoundingClientRect(),d=document.createElement('span');d.className='ripple';d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';t.append(d);setTimeout(()=>d.remove(),600)});
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(list=>list.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('hide');io.unobserve(x.target)}}));
+    document.querySelectorAll('section').forEach(x=>{x.classList.add('rise','hide');io.observe(x)});
+  }
+}
 window.addEventListener('load',()=>{const w=window.Telegram&&Telegram.WebApp;if(w){w.ready();w.expand()}});
 </script>
 </body>
