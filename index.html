@@ -1,118 +1,103 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Барбершоп «Бритва»</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Кофейня «Зерно»</title>
 <script async src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&display=swap">
 <style>
-:root{--bg:#161311;--card:#27211d;--ink:#fbf5ee;--hot:#ff6a2b;--ease:cubic-bezier(.23,1,.32,1)}
+:root{--bg:#140c08;--ink:#fff4e6;--hot:#ffb347;--e:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:460px;margin:auto;padding:0 16px 120px;overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;z-index:-1;width:340px;height:340px;border-radius:50%;background:radial-gradient(#ff6a2b66,transparent 70%);top:-90px;right:-120px;animation:float 9s ease-in-out infinite alternate}
-body:after{top:auto;right:auto;bottom:-90px;left:-140px;background:radial-gradient(#ffb23e40,transparent 70%);animation-duration:12s}
-@keyframes float{to{transform:translate(-70px,120px) scale(1.35)}}
-header{padding:40px 0 16px}
-h1{font-size:64px;line-height:1;letter-spacing:-.04em;display:flex}
-h1 span{animation:drop .7s var(--ease) both;animation-delay:calc(var(--i)*70ms)}
-@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-12deg)}}
-p{color:#bdb0a4}
-.tape{margin:0 -30px;background:var(--hot);color:#161311;font-weight:800;white-space:nowrap;overflow:hidden;transform:rotate(-3deg);padding:9px 0}
-.tape div{display:inline-block;animation:run 14s linear infinite}
+body{font:17px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:460px;margin:auto;padding-bottom:110px;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;letter-spacing:-.02em}
+.photo{position:relative;overflow:hidden;background:linear-gradient(160deg,#8a4b25,#2a150c)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 12s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.15)}}
+.hero{height:88vh;display:flex;align-items:flex-end;padding:24px}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--bg))}
+.hero div{position:relative;z-index:1}h1{font-size:44px}h1 span{display:block;animation:in .9s var(--e) both}h1 span+span{animation-delay:.15s;color:var(--hot)}
+@keyframes in{from{opacity:0;transform:translateY(40px)}}
+.tape{background:var(--hot);color:#1d0f07;font-weight:800;white-space:nowrap;overflow:hidden;padding:10px 0}.tape div{display:inline-block;animation:run 16s linear infinite}
 @keyframes run{to{transform:translateX(-50%)}}
-h2{font-size:21px;margin:34px 0 12px}
-.list{display:grid;gap:10px}.row{grid-template-columns:repeat(3,1fr)}
-#days{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
-#days button{flex:0 0 62px;text-align:center}#days b{display:block;font-size:22px}
-button,input{font:inherit;width:100%;border:1px solid #ffffff14;border-radius:16px;padding:15px;background:var(--card);color:var(--ink)}
-input:focus{border-color:var(--hot)}
-button{position:relative;overflow:hidden;cursor:pointer;transition:transform .25s var(--ease),background-color .25s,color .25s}
-button:active{transform:scale(.96)}
-button.on{background:var(--hot);color:#161311;font-weight:700;animation:pop .4s var(--ease)}
-@keyframes pop{50%{transform:scale(1.05)}}
-.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff7;pointer-events:none;animation:ripple .6s var(--ease) forwards}
-@keyframes ripple{to{transform:scale(22);opacity:0}}
-.srv{display:flex;justify-content:space-between;text-align:left}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%)}
-#go{display:block;max-width:428px;margin:auto;background:var(--hot);color:#161311;font-weight:800;animation:breathe 2.4s ease-in-out infinite}
-@keyframes breathe{50%{box-shadow:0 0 26px #ff6a2baa}}
-#msg{margin-top:20px;color:var(--ink)}
-.my{display:flex;justify-content:space-between;gap:10px;background:var(--card);padding:12px;border-radius:16px;animation:drop .4s var(--ease)}
-.my button{width:auto;padding:4px 10px}
-.hide{opacity:0;transform:translateY(34px)}
-.rise{transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.shake{animation:shake .4s}
-@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.intro{padding:40px 24px 8px}h2{font-size:28px;margin-bottom:10px}
+article{padding:36px 16px 0}article .photo{aspect-ratio:4/5;border-radius:16px}
+h3{font-size:36px;margin:18px 0 8px;color:var(--hot)}article p{margin-bottom:8px}
+button,input,select{font:inherit;border:0;border-radius:99px;min-height:46px;padding:10px 18px;background:#ffffff1c;color:inherit}
+button{cursor:pointer;transition:transform .2s var(--e),background-color .25s}button:active{transform:scale(.94)}
+.sizes{display:flex;gap:8px;margin:12px 0}.sizes button{flex:1}.sizes .on{background:var(--ink);color:#1d0f07;font-weight:700}
+.big{width:100%;background:var(--hot);color:#1d0f07;font-weight:800;min-height:54px}
+.hide{opacity:0;transform:translateY(60px) scale(.96)}.rise{transition:opacity .8s var(--e),transform .8s var(--e)}
+#open{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:428px;margin:auto;z-index:3;background:var(--ink);color:#1d0f07;font-weight:800}
+.bump{animation:bump .5s var(--e)}@keyframes bump{40%{transform:scale(1.08)}}
+dialog{width:100%;max-width:460px;max-height:88vh;margin:auto auto 0;border:0;border-radius:24px 24px 0 0;padding:22px 20px;background:#fff4e6;color:#1d0f07}
+dialog[open]{animation:in .4s var(--e)}dialog::backdrop{background:#000b}
+dialog button,input,select{background:#1d0f0714}
+.line{display:flex;align-items:center;gap:10px;margin:12px 0}.line span{flex:1}
+.extra{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+dialog input,dialog select,dialog .big,#close{width:100%;margin-top:10px}dialog .big{background:#1d0f07;color:#fff4e6}
 :focus-visible{outline:3px solid #ffd166}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<header><h1 aria-label="Бритва"><span style="--i:0">Б</span><span style="--i:1">р</span><span style="--i:2">и</span><span style="--i:3">т</span><span style="--i:4">в</span><span style="--i:5">а</span></h1><p>Мужские стрижки и борода. Ежедневно с 10 до 20.</p></header>
-<div class="tape" aria-hidden="true"><div>Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · Стрижка · Борода · Стиль · </div></div>
-<section><h2>Услуга</h2><div class="list" id="s"></div></section>
-<section><h2>Мастер</h2><div class="list row" id="m"></div></section>
-<section><h2>Дата</h2><div id="days"></div><input type="hidden" id="d"></section>
-<section><h2>Время</h2><div class="list row" id="t"></div></section>
-<h2>Ваше имя</h2><input id="n" autocomplete="name" aria-label="Ваше имя">
-<p id="msg" role="status">После нажатия откроется чат. Отправьте там готовое сообщение.</p>
-<h2>Мои заявки</h2><div class="list" id="my"></div>
-<div class="bar"><button id="go">Записаться</button></div>
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="photo hero" data-img="1"><div><h1><span>Проснись</span><span>со вкусом</span></h1><p>Кофейня «Зерно». Пока вы идёте к нам, мы уже взбиваем молоко.</p></div></header>
+<div class="tape" aria-hidden="true"><div>Свежая обжарка · Тёплые руки · Доброе утро · Свежая обжарка · Тёплые руки · Доброе утро · Свежая обжарка · Тёплые руки · Доброе утро · Свежая обжарка · Тёплые руки · Доброе утро · Свежая обжарка · Тёплые руки · Доброе утро · Свежая обжарка · Тёплые руки · Доброе утро · </div></div>
+<section class="intro"><h2>Что сегодня на душе?</h2><p>Бодрость перед важным днём, уют в дождь или пять минут только для себя. Листайте вниз и выбирайте настроение.</p></section>
+<main id="menu"></main>
+<section class="intro"><h2>До встречи у стойки ☕</h2><p>Закажите заранее, назовите имя и забирайте горячим, без очереди.</p></section>
+<button id="open">Корзина: <b id="count">0</b></button>
+<dialog id="cart" aria-label="Корзина"><h2>Ваш заказ</h2><div id="lines"></div><div class="extra" id="extra"></div>
+<input id="n" placeholder="Ваше имя" aria-label="Ваше имя"><select id="w" aria-label="Когда заберёте"><option>через 15 минут</option><option>через 30 минут</option><option>через час</option></select>
+<button class="big" id="send"></button><p id="msg" role="status"></p><button id="close">Вернуться к меню</button></dialog>
 <script>
-// Меняйте услуги, цены и мастеров здесь
-const data={s:[['Мужская стрижка','1500 ₽'],['Стрижка машинкой','900 ₽'],['Оформление бороды','1000 ₽'],['Стрижка и борода','2200 ₽']],
-m:[['Артём'],['Илья'],['Руслан']],t:[['10:00'],['11:30'],['13:00'],['15:00'],['17:00'],['18:30']]};
-const MASTER='dertrq'; // username мастера без @
-const $=id=>document.getElementById(id),pick={};
-let my=[];try{my=JSON.parse(localStorage.getItem('br'))||[]}catch(e){}
-for(const k in data)data[k].forEach(([a,b])=>{
-  const e=document.createElement('button');
-  e.innerHTML=b?`<span>${a}</span><b>${b}</b>`:a;
-  if(b)e.className='srv';
-  e.onclick=()=>{pick[k]=a;[...$(k).children].forEach(x=>x.classList.toggle('on',x===e));if(b)$('go').textContent='Записаться за '+b;buzz()};
-  $(k).append(e);
+const MASTER='dertrq';
+// Напитки: название, описание, цена за 250 мл, цвет фона, слои снизу вверх
+const drinks=[
+['Капучино','«Ещё пять минут» в чашке','Плотная пена, крепкий эспрессо и тот самый первый глоток, после которого утро прощено.',220],
+['Латте','Мягкое объятие','Много тёплого молока и спокойный кофейный вкус. Для долгих разговоров, которые не хочется заканчивать.',240],
+['Раф','Как плед, только вкуснее','Сливки, ваниль и эспрессо взбиты вместе. Сладко, нежно и немного по-детски.',290],
+['Матча латте','Бодрость без суеты','Японский зелёный чай и молоко. Голова ясная, плечи расслаблены.',300],
+['Какао','Привет из детства','Густой шоколад и мягкий зефир. Грейте ладони и никуда не спешите.',230]];
+const sizes=[['250 мл',0],['350 мл',50],['450 мл',90]],snacks=[['Круассан',190],['Чизкейк',280],['Печенье',120]];
+const $=id=>document.getElementById(id),cart={},calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tg=()=>window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
+const buzz=()=>{const t=tg();if(t&&t.HapticFeedback)t.HapticFeedback.impactOccurred('light')};
+const btn=(text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b};
+drinks.forEach(([name,mood,text,base],i)=>{
+  let size=0;const card=document.createElement('article'),row=document.createElement('div');row.className='sizes';
+  card.innerHTML=`<div class="photo" data-img="${i+1}"></div><h3>${name}</h3><p><b>${mood}</b></p><p>${text}</p>`;
+  const add=btn('',()=>{put(name+' '+sizes[size][0],base+sizes[size][1]);add.textContent='Уже в корзине ✓';setTimeout(label,900);$('open').classList.remove('bump');void $('open').offsetWidth;$('open').classList.add('bump')});
+  add.className='big';const label=()=>add.textContent=`Хочу за ${base+sizes[size][1]} ₽`;
+  sizes.forEach(([s],j)=>row.append(btn(s,()=>{size=j;[...row.children].forEach((b,k)=>b.classList.toggle('on',k===j));label();buzz()})));
+  row.children[0].classList.add('on');label();card.append(row,add);$('menu').append(card);
 });
-const now=new Date();
-function buzz(){const w=window.Telegram&&Telegram.WebApp;if(w&&w.initData&&w.HapticFeedback)w.HapticFeedback.selectionChanged()}
-for(let i=0;i<14;i++){
-  const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),e=document.createElement('button');
-  const v=new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-  e.innerHTML=`${x.toLocaleDateString('ru',{weekday:'short'})}<b>${x.getDate()}</b>`;
-  e.setAttribute('aria-label',x.toLocaleDateString('ru',{day:'numeric',month:'long'}));
-  e.onclick=()=>{$('d').value=v;[...$('days').children].forEach(y=>y.classList.toggle('on',y===e));buzz()};
-  $('days').append(e);if(!i){e.classList.add('on');$('d').value=v}
+// Фото: файлы 1.jpg ... 5.jpg рядом с index.html
+document.querySelectorAll('[data-img]').forEach(box=>{
+  const types=['jpg','jpeg','png','webp'],img=new Image();let k=0;img.alt='';
+  const next=()=>{if(k<types.length)img.src=box.dataset.img+'.'+types[k++];else img.remove()};
+  img.onerror=next;next();box.prepend(img);
+});
+if(!calm&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('hide');io.unobserve(x.target)}}),{threshold:.08});
+  document.querySelectorAll('article,.intro').forEach(x=>{x.classList.add('rise','hide');io.observe(x)});
 }
-function warn(text){const m=$('msg');m.textContent=text;m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');m.scrollIntoView({behavior:'smooth',block:'center'})}
-function show(){
-  try{localStorage.setItem('br',JSON.stringify(my))}catch(e){}
-  $('my').innerHTML=my.length?'':'<p>Заявок пока нет. Выберите услугу и время.</p>';
-  my.forEach((r,i)=>{
-    const row=document.createElement('div');row.className='my';
-    const text=document.createElement('span');text.textContent=r;
-    const del=document.createElement('button');del.textContent='Убрать';
-    del.onclick=()=>{my.splice(i,1);show()};
-    row.append(text,del);$('my').append(row);
-  });
-}
-$('go').onclick=()=>{
-  const name=$('n').value.trim(),date=$('d').value;
-  if(!pick.s||!pick.m||!pick.t||!date||!name){warn('Выберите услугу, мастера, дату и время и впишите имя.');return}
-  if(new Date(date+'T'+pick.t)<new Date()){warn('Это время уже прошло. Выберите другое.');return}
-  my.push(`${date.split('-').reverse().join('.')} в ${pick.t}: ${pick.s}, мастер ${pick.m}, ${name}`);
-  show();$('msg').textContent='Отправьте сообщение в открывшемся чате. Мастер подтвердит время.';
-  const url='https://t.me/'+MASTER+'?text='+encodeURIComponent('Здравствуйте! Хочу записаться: '+my[my.length-1]);
-  const w=window.Telegram&&Telegram.WebApp;
-  if(w&&w.initData)w.openTelegramLink(url);else location.href=url;
-};
-show();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  addEventListener('pointerdown',e=>{const t=e.target.closest('button');if(!t)return;const r=t.getBoundingClientRect(),d=document.createElement('span');d.className='ripple';d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';t.append(d);setTimeout(()=>d.remove(),600)});
-  if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(list=>list.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('hide');io.unobserve(x.target)}}));
-    document.querySelectorAll('section').forEach(x=>{x.classList.add('rise','hide');io.observe(x)});
+function put(key,p){(cart[key]=cart[key]||{p,q:0}).q++;update();buzz()}
+let sum=0;
+function update(){
+  let count=0;sum=0;$('lines').textContent=Object.keys(cart).length?'':'Пока пусто. Выберите напиток.';
+  for(const [key,it] of Object.entries(cart)){
+    count+=it.q;sum+=it.q*it.p;
+    const row=document.createElement('div'),t=document.createElement('span'),q=document.createElement('b');row.className='line';t.textContent=key;q.textContent=it.q;
+    row.append(t,btn('−',()=>{if(!--it.q)delete cart[key];update()}),q,btn('+',()=>{it.q++;update()}));$('lines').append(row);
   }
+  $('count').textContent=count;$('send').textContent=sum?`Заказать на ${sum} ₽`:'Заказать';$('send').disabled=!sum;
 }
-window.addEventListener('load',()=>{const w=window.Telegram&&Telegram.WebApp;if(w){w.ready();w.expand()}});
-</script>
-</body>
-</html>
+snacks.forEach(([n,p])=>$('extra').append(btn(`+ ${n} ${p} ₽`,()=>put(n,p))));
+$('open').onclick=()=>{$('msg').textContent='';$('cart').showModal()};$('close').onclick=()=>$('cart').close();
+$('send').onclick=()=>{
+  const name=$('n').value.trim();
+  if(!name){$('msg').textContent='Впишите имя, чтобы бариста вас узнал.';$('n').focus();return}
+  const list=Object.entries(cart).map(([k,i])=>`${k} x${i.q}`).join(', ');
+  const url='https://t.me/'+MASTER+'?text='+encodeURIComponent(`Здравствуйте! Заказ для ${name}: ${list}. Сумма ${sum} ₽. Заберу ${$('w').value}.`);
+  $('msg').textContent='Отправьте готовое сообщение в открывшемся чате.';
+  const t=tg();if(t)t.openTelegramLink(url);else location.href=url;
+};
+update();
+window.addEventListener('load',()=>{const t=tg();if(t){t.ready();t.expand();}});
+</script></body></html>
